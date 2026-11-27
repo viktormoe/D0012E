@@ -28,7 +28,7 @@ def sum3(A, n):
     
 A = [4, 7, 2, 9, 15]
 
-print(sum3(A, 3))
+print(sum3(A, 5))
 
 
 
