@@ -8,8 +8,8 @@ def maxSubArray(array, start, end, top_level = True):
     #Base case.
 
     mid = (start + end) // 2
-    left = maxSubArray(array, start, mid)
-    right = maxSubArray(array, mid + 1, end)
+    left = maxSubArray(array, start, mid, False)
+    right = maxSubArray(array, mid + 1, end, False)
     #Divide and conquer rekursionsanrop.
 
     totalsum = left[0] + right[0]
