@@ -1,7 +1,9 @@
-def maxSubArray(array, start, end):
+def maxSubArray(array, start, end, top_level = True):
 #Varje funktionsanrop tar original arrayen och ett index för start och slut. 
 #Detta är för att undvika att behöva skapa nya arrayer för varje anrop. Istället arbetar algoritmen endast med den originella arrayen.
     if start == end:
+        if top_level:
+            return array[start]
         return (array[start], array[start], array[start], array[start])
     #Base case.
 
@@ -44,5 +46,11 @@ def maxSubArray(array, start, end):
         maxsum = right[3]
         #Annars måste maxsum för den kombinerade arrayen vara maxsum i höger del.
 
-
+    if top_level:
+        return maxsum
+    
     return (totalsum, maxprefix, maxsuffix, maxsum)
+
+A = [-3, 4, 5, 9]
+
+print(maxSubArray(A, 0, 3)
