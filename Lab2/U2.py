@@ -53,4 +53,4 @@ def maxSubArray(array, start, end, top_level = True):
 
 A = [-3, 4, 5, 9]
 
-print(maxSubArray(A, 0, 3)
+print(maxSubArray(A, 0, 3))
