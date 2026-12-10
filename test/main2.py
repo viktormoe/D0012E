@@ -1,23 +1,16 @@
-from bst import BST
-from balanced_bst import BalancedBST
+from bst2 import BST
+from balanced_bst2 import BalancedBST
 import random
 import time
 
 
-def experiment(tree_class, data, repetitions=10):
-    times = []
+def experiment(tree, data):
+    start = time.perf_counter()
 
-    for _ in range(repetitions):
-        tree = tree_class()
+    for key in data:
+        tree.root = tree.insert(tree.root, key)
 
-        start = time.perf_counter()
-
-        for key in data:
-            tree.root = tree.insert(tree.root, key)
-
-        times.append(time.perf_counter() - start)
-
-    return sum(times) / len(times)
+    return time.perf_counter() - start
 
 
 random.seed(42)
@@ -27,19 +20,15 @@ c_values = [0.6, 0.7, 0.8, 0.9]
 
 for n in sizes:
 
-    inputs = {
-        "Ascending": list(range(n)),
-        "Descending": list(range(n - 1, -1, -1)),
-        "Random": random.sample(range(n), n)
-    }
+    ascending = list(range(n))
+    descending = list(range(n - 1, -1, -1))
+    shuffled = random.sample(range(n), n)
 
-    for name, data in inputs.items():
+    for data in [ascending, descending, shuffled]:
 
-        print(f"\nn = {n}, Input = {name}")
+        print("\nn =", n)
 
-        elapsed = experiment(BST, data)
-        print(f"Standard BST: {elapsed:.6f} s")
+        print("Standard BST:", experiment(BST(), data))
 
         for c in c_values:
-            elapsed = experiment(lambda: BalancedBST(c), data)
-            print(f"Balanced BST (c={c}): {elapsed:.6f} s")
+            print("Balanced BST:", c, experiment(BalancedBST(c), data))
