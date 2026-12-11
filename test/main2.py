@@ -2,6 +2,7 @@ from bst2 import BST
 from balanced_bst2 import BalancedBST
 import random
 import time
+import sys
 
 
 def experiment(tree, data):
@@ -15,7 +16,9 @@ def experiment(tree, data):
 
 random.seed(42)
 
-sizes = [100, 250, 500, 800]
+sys.setrecursionlimit(100000)
+
+sizes = [100, 250, 500, 800, 100000]
 c_values = [0.6, 0.7, 0.8, 0.9]
 
 for n in sizes:
