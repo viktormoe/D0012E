@@ -18,7 +18,7 @@ random.seed(42)
 
 sys.setrecursionlimit(100000)
 
-sizes = [100, 250, 500, 800, 100000]
+sizes = [100, 1000, 10000, 50000]
 c_values = [0.6, 0.7, 0.8, 0.9]
 
 for n in sizes:
