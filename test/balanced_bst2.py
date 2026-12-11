@@ -1,4 +1,4 @@
-from bst import Node, BST
+from bst2 import Node, BST
 
 
 class BalancedBST(BST):
